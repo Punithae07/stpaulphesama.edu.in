@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,65 +8,551 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    *{scroll-behavior:smooth;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#555;overflow-x:hidden}.magenta{background:#e80b75}.deep-blue{background:#2f86c7}.nav-link{font-size:12px;text-transform:uppercase;color:white;padding:18px 13px;display:flex;align-items:center;gap:6px;border-right:1px solid rgba(255,255,255,.3);transition:.3s}.nav-link:hover{background:#bd075f}.dropdown{opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s}.group:hover>.dropdown{opacity:1;visibility:visible;transform:translateY(0)}.submenu{opacity:0;visibility:hidden;transform:translateX(12px);transition:.3s}.subgroup:hover>.submenu{opacity:1;visibility:visible;transform:translateX(0)}.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;transform:scale(1.08)}.hero-slide.active{opacity:1;animation:slowZoom 8s linear infinite}@keyframes slowZoom{from{transform:scale(1.06)}to{transform:scale(1.14)}}.ticker{background:#1aa0d8;color:#fff;font-weight:700;font-size:12px}.quick-card{transition:.35s}.quick-card:hover{transform:translateY(-12px);box-shadow:0 16px 35px rgba(0,0,0,.18)}.quick-card:hover i{animation:bounce .7s}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-    .parallax-bg{background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;position:relative;overflow:hidden}.bg-campus{background-image:linear-gradient(rgba(16,112,166,.84),rgba(16,112,166,.84)),url('assets/campus-bg.jpg')}.management{background-image:linear-gradient(rgba(203,6,104,.84),rgba(203,6,104,.84)),url('assets/campus-bg.jpg')}.parallax-bg:before{content:'';position:absolute;inset:-10%;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18),transparent 25%),radial-gradient(circle at 75% 70%,rgba(255,255,255,.12),transparent 24%);animation:panLight 10s ease-in-out infinite alternate}.parallax-bg>*{position:relative;z-index:1}@keyframes panLight{from{transform:translateX(-25px) translateY(5px)}to{transform:translateX(25px) translateY(-20px)}}
-    .particle{position:absolute;width:7px;height:7px;background:rgba(255,255,255,.8);border-radius:50%;animation:float 7s infinite ease-in-out}.particle:nth-child(2){left:20%;top:30%;animation-delay:1s}.particle:nth-child(3){left:70%;top:20%;animation-delay:2s}.particle:nth-child(4){left:85%;top:60%;animation-delay:3s}.particle:nth-child(5){left:40%;top:70%;animation-delay:4s}@keyframes float{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-35px);opacity:1}}
-    .reveal{opacity:0;transform:translateY(55px);transition:.8s ease}.reveal.show{opacity:1;transform:translateY(0)}.title-line:after{content:"";display:block;width:70px;height:18px;margin:12px auto;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><path d="M5 10 Q25 0 45 10 T85 10" stroke="%23777" fill="none" stroke-width="2"/><path d="M15 13 Q35 3 55 13 T95 13" stroke="%23777" fill="none" stroke-width="1"/></svg>') center/contain no-repeat}.news-card{border:1px solid #eee;padding:16px;text-align:left;min-height:95px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.05);transition:.3s}.news-card:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.12)}.news-date{display:inline-block;background:#e80b75;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px;margin-bottom:7px}.sample-list li{font-size:13px;margin:8px 0;display:flex;gap:8px;align-items:flex-start}.sample-list i{color:#e80b75;margin-top:3px}
-    .gallery-wrap{background:#fff}.gallery-scroller{overflow:hidden;position:relative}.gallery-track{display:flex;gap:24px;width:max-content;animation:galleryMove 26s linear infinite}.gallery-scroller:hover .gallery-track{animation-play-state:paused}.gallery-card{width:270px;flex:0 0 270px;background:#fff;border:1px solid #ddd;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,.16);transition:.35s}.gallery-img{transition:.45s}.gallery-card:hover{transform:translateY(-7px)}.gallery-card:hover .gallery-img{transform:scale(1.12)}@keyframes galleryMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    .footer-link{display:block;padding:5px 0;color:rgba(255,255,255,.9);font-size:13px}.footer-link:hover{color:#fff;text-decoration:underline}.glow:hover{box-shadow:0 0 18px rgba(29,155,213,.75);transform:translateY(-2px)}.mobile-sub{display:none}.mobile-sub.open{display:block}.wave{height:18px;background:linear-gradient(45deg,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 66%,transparent 66%);background-size:32px 18px;animation:wave 4s linear infinite}@keyframes wave{to{background-position:64px 0}}.lightbox{display:none}.lightbox.open{display:flex}@media(max-width:768px){.parallax-bg{background-attachment:scroll}.gallery-card{width:230px;flex-basis:230px}.fixed-notice{left:0;right:0;text-align:center;font-size:12px}}
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #555;
+      overflow-x: hidden
+    }
+
+    .magenta {
+      background: #e80b75
+    }
+
+    .deep-blue {
+      background: #2f86c7
+    }
+
+    .nav-link {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: white;
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-right: 1px solid rgba(255, 255, 255, .3);
+      transition: .3s
+    }
+
+    .nav-link:hover {
+      background: #bd075f
+    }
+
+    .dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: .3s
+    }
+
+    .group:hover>.dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .submenu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(12px);
+      transition: .3s
+    }
+
+    .subgroup:hover>.submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0)
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+      transform: scale(1.08)
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      animation: slowZoom 8s linear infinite
+    }
+
+    @keyframes slowZoom {
+      from {
+        transform: scale(1.06)
+      }
+
+      to {
+        transform: scale(1.14)
+      }
+    }
+
+    .ticker {
+      background: #1aa0d8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    .quick-card {
+      transition: .35s
+    }
+
+    .quick-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, .18)
+    }
+
+    .quick-card:hover i {
+      animation: bounce .7s
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .parallax-bg {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      overflow: hidden
+    }
+
+
+
+
+
+    .parallax-bg:before {
+      content: '';
+      position: absolute;
+      inset: -10%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .18), transparent 25%), radial-gradient(circle at 75% 70%, rgba(255, 255, 255, .12), transparent 24%);
+      animation: panLight 10s ease-in-out infinite alternate
+    }
+
+    .parallax-bg>* {
+      position: relative;
+      z-index: 1
+    }
+
+    @keyframes panLight {
+      from {
+        transform: translateX(-25px) translateY(5px)
+      }
+
+      to {
+        transform: translateX(25px) translateY(-20px)
+      }
+    }
+
+    .particle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: rgba(255, 255, 255, .8);
+      border-radius: 50%;
+      animation: float 7s infinite ease-in-out
+    }
+
+    .particle:nth-child(2) {
+      left: 20%;
+      top: 30%;
+      animation-delay: 1s
+    }
+
+    .particle:nth-child(3) {
+      left: 70%;
+      top: 20%;
+      animation-delay: 2s
+    }
+
+    .particle:nth-child(4) {
+      left: 85%;
+      top: 60%;
+      animation-delay: 3s
+    }
+
+    .particle:nth-child(5) {
+      left: 40%;
+      top: 70%;
+      animation-delay: 4s
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .25
+      }
+
+      50% {
+        transform: translateY(-35px);
+        opacity: 1
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(55px);
+      transition: .8s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .title-line:after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 18px;
+      margin: 12px auto;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><path d="M5 10 Q25 0 45 10 T85 10" stroke="%23777" fill="none" stroke-width="2"/><path d="M15 13 Q35 3 55 13 T95 13" stroke="%23777" fill="none" stroke-width="1"/></svg>') center/contain no-repeat
+    }
+
+    .news-card {
+      border: 1px solid #eee;
+      padding: 16px;
+      text-align: left;
+      min-height: 95px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .05);
+      transition: .3s
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .12)
+    }
+
+    .news-date {
+      display: inline-block;
+      background: #e80b75;
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-bottom: 7px
+    }
+
+    .sample-list li {
+      font-size: 13px;
+      margin: 8px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start
+    }
+
+    .sample-list i {
+      color: #e80b75;
+      margin-top: 3px
+    }
+
+    .bg-campus {
+      position: relative;
+      background-image:
+        linear-gradient(rgba(0, 70, 130, 0.25), rgba(0, 70, 130, 0.25)),
+        url("./assets/pauls_back_Sky.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .management {
+      position: relative;
+      background-image:
+        linear-gradient(rgba(219, 0, 110, 0), rgba(162, 0, 94, 0)),
+        url("./assets/bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .bg-campus>*,
+    .management>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+
+      .bg-campus,
+      .management {
+        background-attachment: scroll;
+      }
+    }
+
+
+    .gallery-wrap {
+      background: #fff
+    }
+
+    .gallery-scroller {
+      overflow: hidden;
+      position: relative
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: galleryMove 26s linear infinite
+    }
+
+    .gallery-scroller:hover .gallery-track {
+      animation-play-state: paused
+    }
+
+    .gallery-card {
+      width: 270px;
+      flex: 0 0 270px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+      transition: .35s
+    }
+
+    .gallery-img {
+      transition: .45s
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-7px)
+    }
+
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.12)
+    }
+
+    @keyframes galleryMove {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .footer-link {
+      display: block;
+      padding: 5px 0;
+      color: rgba(255, 255, 255, .9);
+      font-size: 15px
+    }
+
+    .footer-link:hover {
+      color: #fff;
+      text-decoration: underline
+    }
+
+    .glow:hover {
+      box-shadow: 0 0 18px rgba(29, 155, 213, .75);
+      transform: translateY(-2px)
+    }
+
+    .mobile-sub {
+      display: none
+    }
+
+    .mobile-sub.open {
+      display: block
+    }
+
+    .wave {
+      height: 18px;
+      background: linear-gradient(45deg, transparent 33%, rgba(255, 255, 255, .25) 33%, rgba(255, 255, 255, .25) 66%, transparent 66%);
+      background-size: 32px 18px;
+      animation: wave 4s linear infinite
+    }
+
+    @keyframes wave {
+      to {
+        background-position: 64px 0
+      }
+    }
+
+    .lightbox {
+      display: none
+    }
+
+    .lightbox.open {
+      display: flex
+    }
+
+    @media(max-width:768px) {
+      .parallax-bg {
+        background-attachment: scroll
+      }
+
+      .gallery-card {
+        width: 230px;
+        flex-basis: 230px
+      }
+
+      .fixed-notice {
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px
+      }
+    }
+    @media (max-width: 640px) {
+    header img {
+      max-height: none;
+      width: 100%;
+    }
+  }
   </style>
 </head>
+
 <body class="bg-white">
-  <header class="bg-white">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
-      <img src="assets/logo.png" onerror="this.src='https://placehold.co/110x110/fff/1d9bd5?text=LOGO'" class="w-24 h-24 object-contain" alt="logo">
-      <div class="text-center flex-1">
-        <div class="flex items-center justify-center gap-5 text-pink-600 font-bold text-lg"><span>AISHE - S-7363</span><span class="hidden md:block h-px w-80 bg-gray-300"></span></div>
-        <h1 class="text-3xl md:text-4xl font-black text-[#098bd3] drop-shadow-sm">St.Paul Institute of Education</h1>
-        <p class="font-bold text-black text-sm mt-1">Phesama, Kohima, Nagaland 797001</p>
-      </div>
-      <img src="assets/header-campus.png" onerror="this.src='https://placehold.co/280x90/e5e7eb/0f87c5?text=Campus+Images'" class="w-72 h-24 rounded-full object-cover border-4 border-white shadow-lg" alt="campus">
-    </div>
-  </header>
+ <header class="bg-white shadow-sm">
+  <div class="max-w-7xl mx-auto">
+    <img 
+      src="assets/header.jpg" 
+      alt="St Paul Institute Header"
+      class="w-full h-auto max-h-[120px] sm:max-h-[160px] md:max-h-[190px] object-contain mx-auto"
+    >
+  </div>
+</header>
 
   <nav class="magenta sticky top-0 z-50 shadow-lg">
     <div class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-0">
       <button id="menuBtn" class="lg:hidden text-white text-2xl py-4"><i class="fa-solid fa-bars"></i></button>
-      <div id="desktopMenu" class="hidden lg:flex flex-wrap items-center justify-center w-full">
+      <div id="desktopMenu" class="hidden lg:flex flex-wrap items-left w-full">
         <a class="nav-link" href="#">Home</a>
-        <div class="relative group"><a class="nav-link" href="#">SPIE <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute left-0 top-full bg-white min-w-52 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50" href="#welcome">Profile</a><a class="block px-4 py-3 hover:bg-pink-50" href="#">Vision</a></div></div>
-        <div class="relative group"><a class="nav-link" href="#">Institutions <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">St Paul School</a><a class="block px-4 py-3 hover:bg-pink-50">Teacher Education</a></div></div>
-        <div class="relative group"><a class="nav-link" href="#">Administration <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">Office</a><a class="block px-4 py-3 hover:bg-pink-50">Staff</a></div></div>
-        <div class="relative group"><a class="nav-link" href="#admission">Admission <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute left-0 top-full bg-white min-w-60 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">Prospectus</a><a class="block px-4 py-3 hover:bg-pink-50">Admission Procedure</a><a class="block px-4 py-3 hover:bg-pink-50">How to Apply</a><a class="block px-4 py-3 hover:bg-pink-50">Download Form</a></div></div>
-        <a class="nav-link" href="#">Activities</a><a class="nav-link" href="#">Download</a><div class="relative group"><a class="nav-link" href="#gallery">Gallery <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">Photo Gallery</a><a class="block px-4 py-3 hover:bg-pink-50">Video Gallery</a><a class="block px-4 py-3 hover:bg-pink-50">Latest Events</a></div></div><a class="nav-link" href="#contact">Contact Us</a><a class="nav-link" href="#">Fees Structure</a><a class="nav-link" href="#">NCTE Hyperlink</a><a class="nav-link" href="#">Infrastructure</a>
-        <div class="relative group"><a class="nav-link" href="#welcome">About Us <i class="fa fa-chevron-down text-[10px]"></i></a><div class="dropdown absolute right-0 top-full bg-white min-w-60 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">Institution Profile</a><div class="relative subgroup"><a class="flex justify-between px-4 py-3 hover:bg-pink-50">Management <i class="fa fa-chevron-right"></i></a><div class="submenu absolute left-full top-0 bg-white min-w-48 shadow-xl"><a class="block px-4 py-3 hover:bg-pink-50">Rector</a><a class="block px-4 py-3 hover:bg-pink-50">Principal</a><a class="block px-4 py-3 hover:bg-pink-50">Parish Priest</a></div></div><a class="block px-4 py-3 hover:bg-pink-50">Vision & Mission</a><a class="block px-4 py-3 hover:bg-pink-50">Rules & Regulations</a></div></div>
+        <div class="relative group"><a class="nav-link" href="#">SPIE <i class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute left-0 top-full bg-white min-w-52 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50" href="#welcome">Profile</a><a
+              class="block px-4 py-3 hover:bg-pink-50" href="#">Vision</a></div>
+        </div>
+        <div class="relative group"><a class="nav-link" href="#">Institutions <i
+              class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50">St Paul School</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Teacher Education</a></div>
+        </div>
+        <div class="relative group"><a class="nav-link" href="#">Administration <i
+              class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50">Office</a><a class="block px-4 py-3 hover:bg-pink-50">Staff</a>
+          </div>
+        </div>
+        <div class="relative group"><a class="nav-link" href="#admission">Admission <i
+              class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute left-0 top-full bg-white min-w-60 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50">Prospectus</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Admission Procedure</a><a
+              class="block px-4 py-3 hover:bg-pink-50">How to Apply</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Download Form</a></div>
+        </div>
+        <a class="nav-link" href="#">Activities</a><a class="nav-link" href="#">Download</a>
+        <div class="relative group"><a class="nav-link" href="#gallery">Gallery <i
+              class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute left-0 top-full bg-white min-w-56 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50">Photo Gallery</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Video Gallery</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Latest Events</a></div>
+        </div><a class="nav-link" href="#contact">Contact Us</a><a class="nav-link" href="#">Fees Structure</a><a
+          class="nav-link" href="#">NCTE Hyperlink</a><a class="nav-link" href="#">Infrastructure</a>
+        <div class="relative group"><a class="nav-link" href="#welcome">About Us <i
+              class="fa fa-chevron-down text-[10px]"></i></a>
+          <div class="dropdown absolute right-0 top-full bg-white min-w-60 shadow-xl"><a
+              class="block px-4 py-3 hover:bg-pink-50">Institution Profile</a>
+            <div class="relative subgroup"><a class="flex justify-between px-4 py-3 hover:bg-pink-50">Management <i
+                  class="fa fa-chevron-right"></i></a>
+              <div class="submenu absolute left-full top-0 bg-white min-w-48 shadow-xl"><a
+                  class="block px-4 py-3 hover:bg-pink-50">Rector</a><a
+                  class="block px-4 py-3 hover:bg-pink-50">Principal</a><a
+                  class="block px-4 py-3 hover:bg-pink-50">Parish Priest</a></div>
+            </div><a class="block px-4 py-3 hover:bg-pink-50">Vision & Mission</a><a
+              class="block px-4 py-3 hover:bg-pink-50">Rules & Regulations</a>
+          </div>
+        </div>
       </div>
     </div>
     <div id="mobileMenu" class="hidden lg:hidden bg-[#d80768] px-4 pb-4 text-white"></div>
   </nav>
 
   <section class="relative h-[300px] md:h-[430px] overflow-hidden" id="home">
-    <div class="hero-slide active" style="background-image:url('assets/hero-1.jpg'),url('https://placehold.co/1400x520/1b64a6/fff?text=School+Event+Hero')"></div>
-    <div class="hero-slide" style="background-image:url('assets/hero-2.jpg'),url('https://placehold.co/1400x520/2f86c7/fff?text=Cultural+Programme')"></div>
-    <div class="absolute inset-0 bg-black/20"></div><div class="particle left-[10%] top-[45%]"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="hero-slide active" style="background-image:url('assets/slider01.jpg'),url('assets/slider01.jpg')">
+    </div>
+    <div class="hero-slide" style="background-image:url('assets/Slide02.jpg'),url('assets/Slider02.jpg')">
+    </div>
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="particle left-[10%] top-[45%]"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
   </section>
-  <div class="ticker text-center py-3">Welcome to St Paul Institute of Education, Phesama <i class="fa-solid fa-leaf text-green-300"></i></div>
+  <div class="ticker text-lg text-center py-3">Welcome to St Paul Institute of Education, Phesama <i
+      class="fa-solid fa-leaf text-green-300"></i></div>
 
   <section id="admission" class="py-12 bg-white reveal">
     <div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <div class="quick-card text-center"><div class="bg-[#f53ca6] h-28 grid place-items-center text-white text-5xl"><i class="fa-solid fa-book-open"></i></div><div class="bg-gray-50 py-5 border-b-4 border-pink-600">Prospectus</div></div>
-      <div class="quick-card text-center"><div class="bg-[#75df03] h-28 grid place-items-center text-white text-5xl"><i class="fa-solid fa-clipboard-list"></i></div><div class="bg-gray-50 py-5 border-b-4 border-green-600">Admission Procedure</div></div>
-      <div class="quick-card text-center"><div class="bg-[#ff8545] h-28 grid place-items-center text-white text-5xl"><i class="fa-solid fa-hand-pointer"></i></div><div class="bg-gray-50 py-5 border-b-4 border-orange-600">How to Apply</div></div>
-      <div class="quick-card text-center"><div class="bg-[#f1ed14] h-28 grid place-items-center text-sky-600 text-5xl"><i class="fa-solid fa-file-arrow-down"></i></div><div class="bg-gray-50 py-5 border-b-4 border-yellow-500">Download Form</div></div>
+      <div class="quick-card text-center">
+        <div class="bg-[#f53ca6] h-28 grid place-items-center text-white text-5xl">
+          <img src="assets/activity01.png" onerror="this.src='https://placehold.co/40x40/f97316/fff?text=PDF'"
+            class="w-30 h-30 object-contain">
+        </div>
+        <div class="bg-gray-50 py-5 font-bold border-b-4 border-pink-600">Prospectus</div>
+      </div>
+      <div class="quick-card text-center">
+        <div class="bg-[#75df03] h-28 grid place-items-center text-white text-5xl">
+          <img src="assets/activity02.png" onerror="this.src='https://placehold.co/40x40/10b981/fff?text=Admission'"
+            class="w-30 h-30 object-contain">
+        </div>
+        <div class="bg-gray-50 py-5 border-b-4 font-bold border-green-600">Admission Procedure</div>
+      </div>
+      <div class="quick-card text-center">
+        <div class="bg-[#ff8545] h-28 grid place-items-center text-white text-5xl">
+          <img src="assets/activity03.png" onerror="this.src='https://placehold.co/40x40/f97316/fff?text=Apply'"
+            class="w-30 h-30 object-contain">
+        </div>
+        <div class="bg-gray-50 py-5 border-b-4 font-bold border-orange-600">How to Apply</div>
+      </div>
+      <div class="quick-card text-center">
+        <div class="bg-[#f1ed14] h-28 grid place-items-center text-sky-600 text-5xl">
+          <img src="assets/activity04.png" onerror="this.src='https://placehold.co/40x40/f97316/fff?text=Download'"
+            class="w-30 h-30 object-contain">
+        </div>
+        <div class="bg-gray-50 py-5 border-b-4 font-bold border-yellow-500">Download Form</div>
+      </div>
     </div>
   </section>
 
-  <section id="welcome" class="bg-campus parallax-bg text-white py-10 reveal" data-speed="0.28">
+  <section id="welcome" class="bg-campus text-white py-10 reveal" style="background-image:url('assets/pauls_back_Skyblue.jpg'),url('assets/pauls_back_Skyblue.jpg')" data-speed="0.28">
     <div class="max-w-6xl mx-auto px-5">
-      <h2 class="text-3xl mb-6">Welcome to St.Paul Institute of Education, Phesama</h2>
-      <div class="md:flex gap-5 text-sm leading-7">
-        <img src="assets/principal.jpg" onerror="this.src='https://placehold.co/310x170/ddd/333?text=Principal'" class="w-full md:w-80 h-48 object-cover border-4 border-white shadow-xl mb-5">
-        <p>St. Paul Institute of Education was established in 1977 and is managed by the Nagaland Jesuit Education and Charitable Society. It is an undergraduate teacher training college affiliated to the State Board of Teacher Education, Nagaland, and recognized by the National Council for Teacher Education. The Institute offers a two-year course in Pre-Service Teacher Education preparing trainees for the examinations conducted by the Nagaland State Board of Teacher Education. Our trainees are encouraged to grow in communication, leadership, creativity and service. <a href="#" class="text-yellow-300 font-bold">Read More</a><br><span class="float-right mt-4 font-bold">Fr. Felix Monteiro SJ, Principal</span></p>
+      <h2 class="text-2xl mb-6">Welcome to St.Paul Institute of Education, Phesama</h2>
+      <div class="md:flex gap-5 text-base leading-7">
+        <img src="assets/principal.jpg" onerror="this.src='https://placehold.co/310x170/ddd/333?text=Principal'"
+          class="w-full md:w-80 h-48 object-cover border-4 border-white shadow-xl mb-5">
+        <p>St. Paul Institute of Education was established in 1977 and is managed by the Nagaland Jesuit Education and Charitable Society. It is an Undergraduate Teacher Training College, affiliated to the State Board of Teacher Education (SBTE), Nagaland, and is recognized by the National Council for Teacher Education (NCTE), Government of India.<br>The Institute offers a two-year course in Pre-Service Teacher Education (PSTE), preparing the trainees to appear for the examinations conducted by the Nagaland State Board of Teacher Education (SBTE). Those who successfully complete the course will find 100 percent placement in any govt or private management educational institution, anywhere in the country. Our trainees are serving in many of the prestigious institutions in the country and abroad. <a href="#" class="text-yellow-300 font-bold">Read More</a><br><span
+            class="float-right mt-4 font-bold">Fr. Felix Monteiro SJ, Principal</span></p>
       </div>
     </div>
   </section>
@@ -73,47 +560,82 @@
   <section class="py-16 bg-white">
     <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 px-5 text-center">
       <div class="reveal show">
-        <h3 class="text-xl title-line">Latest News</h3>
+        <h3 class="text-xl font-bold title-line">Latest News</h3>
         <div class="space-y-3 mt-6">
-          <div class="news-card"><span class="news-date">15 Jun 2026</span><p class="font-bold text-[#2f86c7]">Admission open for PSTE course</p><p class="text-sm mt-2">Sample news content: Application forms and prospectus are available from the institute office.</p></div>
-          <div class="news-card"><span class="news-date">10 Jun 2026</span><p class="font-bold text-[#2f86c7]">Students’ name list published</p><p class="text-sm mt-2">Sample news content: Batch 2021-23 and Batch 2024 updates are available for students.</p></div>
-          <div class="news-card"><span class="news-date">05 Jun 2026</span><p class="font-bold text-[#2f86c7]">Class schedule notification</p><p class="text-sm mt-2">Sample news content: Regular classes and practice teaching sessions will follow the new timetable.</p></div>
+          <div class="news-card"><span class="news-date">15 Jun 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]">Admission open for PSTE course</p>
+            <p class="text-sm mt-2">Sample news content: Application forms and prospectus are available from the
+              institute office.</p>
+          </div>
+          <div class="news-card"><span class="news-date">10 Jun 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]">Students’ name list published</p>
+            <p class="text-sm mt-2">Sample news content: Batch 2021-23 and Batch 2024 updates are available for
+              students.</p>
+          </div>
+          <div class="news-card"><span class="news-date">05 Jun 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]">Class schedule notification</p>
+            <p class="text-sm mt-2">Sample news content: Regular classes and practice teaching sessions will follow the
+              new timetable.</p>
+          </div>
         </div>
-        <button class="mt-6 bg-[#2f86c7] text-white px-5 py-3 rounded glow transition text-xs font-bold">View More News</button>
+        <button class="mt-6 bg-[#2f86c7] text-white px-5 py-3 rounded glow transition text-xs font-bold">View More
+          News</button>
       </div>
       <div class="reveal show">
-        <h3 class="text-xl title-line">Daily Thoughts</h3>
+        <h3 class="text-xl font-bold title-line">Daily Thoughts</h3>
         <div class="news-card mt-6 text-center min-h-[285px]">
           <i class="fa-solid fa-quote-left text-3xl text-pink-500"></i>
-          <p class="text-sm italic mt-3">“Education is the light that prepares every learner for service, leadership and truth.”</p>
-          <p class="text-xs font-bold mt-3 text-gray-500">Thought for the Day</p>
+          <p class="text-xl italic mt-3">“Education is the light that prepares every learner for service, leadership and
+            truth.”</p>
+          <p class="text-base font-bold mt-3 text-gray-500">Thought for the Day</p>
           <ul class="sample-list mt-5 text-left">
-            <li><i class="fa-solid fa-check"></i><span>Be punctual and sincere in every responsibility.</span></li>
-            <li><i class="fa-solid fa-check"></i><span>Learn today, lead tomorrow.</span></li>
-            <li><i class="fa-solid fa-check"></i><span>Service with humility builds character.</span></li>
+            <li><i class="fa-solid fa-check"></i><span class="text-base">Be punctual and sincere in every responsibility.</span></li>
+            <li><i class="fa-solid fa-check"></i><span class="text-base">Learn today, lead tomorrow.</span></li>
+            <li><i class="fa-solid fa-check"></i><span class="text-base">Service with humility builds character.</span></li>
           </ul>
         </div>
       </div>
       <div class="reveal show">
-        <h3 class="text-xl title-line">Upcoming Events</h3>
+        <h3 class="text-xl font-bold title-line">Upcoming Events</h3>
         <div class="space-y-3 mt-6">
-          <div class="news-card"><span class="news-date">20 Jun 2026</span><p class="font-bold text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Orientation Programme</p><p class="text-sm mt-2">Sample event content: Welcome session for new trainees and parents.</p></div>
-          <div class="news-card"><span class="news-date">28 Jun 2026</span><p class="font-bold text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Cultural Day</p><p class="text-sm mt-2">Sample event content: Student cultural activities and campus celebration.</p></div>
-          <div class="news-card"><span class="news-date">05 Jul 2026</span><p class="font-bold text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Workshop</p><p class="text-sm mt-2">Sample event content: Teaching skills workshop for trainees.</p></div>
+          <div class="news-card"><span class="news-date">20 Jun 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Orientation Programme
+            </p>
+            <p class="text-sm mt-2">Sample event content: Welcome session for new trainees and parents.</p>
+          </div>
+          <div class="news-card"><span class="news-date">28 Jun 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Cultural Day</p>
+            <p class="text-sm mt-2">Sample event content: Student cultural activities and campus celebration.</p>
+          </div>
+          <div class="news-card"><span class="news-date">05 Jul 2026</span>
+            <p class="font-bold text-lg text-[#2f86c7]"><i class="fa-regular fa-calendar-days mr-2"></i>Workshop</p>
+            <p class="text-sm mt-2">Sample event content: Teaching skills workshop for trainees.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="management parallax-bg relative text-white py-14 reveal" data-speed="0.35">
-    <div class="wave absolute top-0 left-0 right-0"></div><div class="particle left-[15%] top-[50%]"></div><div class="particle"></div>
+  <section class="management relative text-white py-14 reveal" data-speed="0.35">
+    <div class="wave absolute top-0 left-0 right-0"></div>
+    <div class="particle left-[15%] top-[50%]"></div>
+    <div class="particle"></div>
     <div class="max-w-6xl mx-auto px-5 text-center">
       <h2 class="text-2xl font-bold title-line">Management Speaks</h2>
       <div class="grid md:grid-cols-2 gap-8 mt-8">
-        <div><img src="assets/management-1.jpg" onerror="this.src='https://placehold.co/115x115/e8e8e8/555?text=Photo'" class="w-28 h-28 rounded-full mx-auto object-cover"><h4 class="font-bold mt-3">Fr. Charles D’Souza SJ - Rector</h4><div class="bg-[#288cd2] text-left p-6 rounded-lg mt-5 text-sm leading-6 shadow-xl">Noticing the rather poor performance of our students at high school level in Nagaland, the Jesuits began St. Paul Institute of Education. <a class="text-black">Read More</a></div></div>
-        <div><img src="assets/management-2.jpg" onerror="this.src='https://placehold.co/115x115/e8e8e8/555?text=Photo'" class="w-28 h-28 rounded-full mx-auto object-cover"><h4 class="font-bold mt-3">Fr. Charles D’Souza SJ - Parish Priest</h4><div class="bg-[#288cd2] text-left p-6 rounded-lg mt-5 text-sm leading-6 shadow-xl">St Paul Parish, Phesama, was carved out of Mary Help of Christians Parish and continues to serve the community with faith and dedication. <a class="text-black">Read More</a></div></div>
+        <div><img src="assets/magement01.jpeg" onerror="this.src='https://placehold.co/115x115/e8e8e8/555?text=Photo'"
+            class="w-28 h-28 rounded-full mx-auto object-cover">
+          <h4 class="font-bold mt-3">Fr. Charles D’Souza SJ - Rector</h4>
+          <div class="bg-[#288cd2] text-left p-6 rounded-lg mt-5 text-sm leading-6 shadow-xl">When the Jesuits started working in education in Nagaland, one of the main needs was to train some of the students from the North East to become teachers in schools. All the schools were asking for trained teachers and it was very much felt by the Jesuits in 1980s. Most of the time we had to hunt for teachers from other states of India to come and teach. Our focus was on quality and for the locals to be trained for the primary education.<a class="text-black">Read More</a></div>
+        </div>
+        <div><img src="assets/magement02.jpeg" onerror="this.src='https://placehold.co/115x115/e8e8e8/555?text=Photo'"
+            class="w-28 h-28 rounded-full mx-auto object-cover">
+          <h4 class="font-bold mt-3">Fr. Charles D’Souza SJ - Parish Priest</h4>
+          <div class="bg-[#288cd2] text-left p-6 rounded-lg mt-5 text-sm leading-6 shadow-xl">Noticing the rather poor performance of our students at high school level in our schools in the North East in general but Nagaland in particular, we, the Jesuits, in the late 70s, came to the following conclusion. It was that unless a strong foundation is laid at the primary school level we cannot expect miracles to happen at higher class levels. This was the reason why in 1977 we began an Institute of Education, first at Jakhama for a year.  <a class="text-black">Read More</a></div>
+        </div>
       </div>
-      <div class="mt-8"><span class="inline-block w-2 h-2 bg-white rounded-full mx-1"></span><span class="inline-block w-2 h-2 bg-white/50 rounded-full mx-1"></span></div>
+      <div class="mt-8"><span class="inline-block w-2 h-2 bg-white rounded-full mx-1"></span><span
+          class="inline-block w-2 h-2 bg-white/50 rounded-full mx-1"></span></div>
     </div>
   </section>
 
@@ -122,14 +644,46 @@
       <h2 class="text-xl font-semibold mb-6 text-left">LATEST EVENTS GALLERY</h2>
       <div class="gallery-scroller">
         <div class="gallery-track">
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-1.jpg" onerror="this.src='https://placehold.co/320x180/f97316/fff?text=Event+Gallery'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-2.jpg" onerror="this.src='https://placehold.co/320x180/f59e0b/fff?text=School+Function'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-3.jpg" onerror="this.src='https://placehold.co/320x180/1d4ed8/fff?text=Student+Event'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-4.jpg" onerror="this.src='https://placehold.co/320x180/7c3aed/fff?text=Campus+Gallery'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-1.jpg" onerror="this.src='https://placehold.co/320x180/f97316/fff?text=Event+Gallery'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-2.jpg" onerror="this.src='https://placehold.co/320x180/f59e0b/fff?text=School+Function'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-3.jpg" onerror="this.src='https://placehold.co/320x180/1d4ed8/fff?text=Student+Event'" class="gallery-img w-full h-40 object-cover"></div></div>
-          <div class="gallery-card cursor-pointer"><div class="overflow-hidden"><img src="assets/gallery-4.jpg" onerror="this.src='https://placehold.co/320x180/7c3aed/fff?text=Campus+Gallery'" class="gallery-img w-full h-40 object-cover"></div></div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery01.jpg"
+                onerror="this.src='https://placehold.co/320x180/f97316/fff?text=Event+Gallery'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery02.jpg"
+                onerror="this.src='https://placehold.co/320x180/f59e0b/fff?text=School+Function'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery03.jpg"
+                onerror="this.src='https://placehold.co/320x180/1d4ed8/fff?text=Student+Event'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery04.jpg"
+                onerror="this.src='https://placehold.co/320x180/7c3aed/fff?text=Campus+Gallery'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery05.jpg"
+                onerror="this.src='https://placehold.co/320x180/f97316/fff?text=Event+Gallery'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery06.jpg"
+                onerror="this.src='https://placehold.co/320x180/f59e0b/fff?text=School+Function'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery07.jpg"
+                onerror="this.src='https://placehold.co/320x180/1d4ed8/fff?text=Student+Event'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
+          <div class="gallery-card cursor-pointer">
+            <div class="overflow-hidden"><img src="assets/gallery08.jpg"
+                onerror="this.src='https://placehold.co/320x180/7c3aed/fff?text=Campus+Gallery'"
+                class="gallery-img w-full h-40 object-cover"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -137,27 +691,55 @@
 
   <footer id="contact" class="deep-blue text-white pt-10">
     <div class="max-w-7xl mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div><h3 class="font-bold mb-5">LATEST VIDEO GALLERY</h3><div class="bg-gray-300 h-36 w-full grid place-items-center text-gray-500"><i class="fa-regular fa-file text-4xl"></i></div><p class="text-xs mt-3 text-center">Click Here to View More Videos</p></div>
-      <div><h3 class="font-bold mb-5">REACH US</h3><iframe class="w-full h-36" src="https://maps.google.com/maps?q=Phesama%20Nagaland&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe></div>
-      <div><h3 class="font-bold mb-5">QUICK LINKS</h3><a class="footer-link" href="#">Home</a><a class="footer-link" href="#welcome">About Us</a><a class="footer-link" href="#admission">Admission</a><a class="footer-link" href="#gallery">Gallery</a><a class="footer-link" href="#contact">Contact Us</a><a class="footer-link" href="#">Fees Structure</a><a class="footer-link" href="#">NCTE Hyperlink</a></div>
-      <div><h3 class="font-bold mb-5">CONTACT DETAILS</h3><p class="text-sm leading-7"><i class="fa-solid fa-location-dot mr-2"></i>St. Paul Institute of Education, Phesama, Kohima, Nagaland 797001</p><p class="text-sm mt-3"><i class="fa-solid fa-phone mr-2"></i>+91 98765 43210</p><p class="text-sm mt-3"><i class="fa-solid fa-envelope mr-2"></i>info@stpaulphesama.edu.in</p><p class="text-sm mt-3"><i class="fa-solid fa-clock mr-2"></i>Mon - Sat: 9:00 AM - 4:00 PM</p></div>
+      <div>
+        <h3 class="font-bold mb-5">LATEST VIDEO GALLERY</h3>
+        <div class="h-36 w-full grid place-items-center text-gray-500">
+          <iframe class="w-full h-36" src="https://www.youtube.com/embed/bIFyuiYlYsA?si=OAQsz4rOpYJjlgOu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="text-base mt-3 text-center">Click Here to View More Videos</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-5">REACH US</h3>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d115114.78831170328!2d94.112648!3d25.626934000000002!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3746208ae40e7293%3A0x95e6bad12c437e54!2sSt%20Paul%20School%2C%20Phesama!5e0!3m2!1sen!2sus!4v1780290628809!5m2!1sen!2sus" class="w-full h-36" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div>
+        <h3 class="font-bold mb-5">QUICK LINKS</h3><a class="footer-link" href="#">Home</a><a class="footer-link"
+          href="#welcome">About Us</a><a class="footer-link" href="#admission">Admission</a><a class="footer-link"
+          href="#gallery">Gallery</a><a class="footer-link" href="#contact">Contact Us</a><a class="footer-link"
+          href="#">Fees Structure</a><a class="footer-link" href="#">NCTE Hyperlink</a>
+      </div>
+      <div>
+        <h3 class="font-bold mb-5">CONTACT DETAILS</h3>
+        <p class="text-base leading-7"><i class="fa-solid fa-location-dot mr-2"></i>St. Paul Institute of Education,
+          Phesama, Kohima, Nagaland 797001</p>
+        <p class="text-base mt-3"><i class="fa-solid fa-phone mr-2"></i>+91 98765 43210</p>
+        <p class="text-base mt-3"><i class="fa-solid fa-envelope mr-2"></i>info@stpaulphesama.edu.in</p>
+        <p class="text-base mt-3"><i class="fa-solid fa-clock mr-2"></i>Mon - Sat: 9:00 AM - 4:00 PM</p>
+      </div>
     </div>
-    <div class="max-w-7xl mx-auto border-t border-white/30 mt-10 py-6 text-center text-xs">Copyright © 2026 St.Paul Institute of Education, Phesama. All rights Reserved.</div>
+    <div class="max-w-7xl mx-auto border-t border-white/30 mt-10 py-6 text-center text-base">Copyright © 2026 St.Paul
+      Institute of Education, Phesama. All rights Reserved.</div>
   </footer>
-  <div class="fixed-notice fixed bottom-0 right-10 bg-blue-900 text-white font-bold text-sm px-4 py-3 z-50">Students’ Name list of Batch 2021-23 and Batch 2024</div><button id="topBtn" class="fixed bottom-5 right-4 bg-black text-white w-10 h-10 rounded-full z-50"><i class="fa fa-arrow-up"></i></button>
-  <div id="lightbox" class="lightbox fixed inset-0 bg-black/80 z-[99] items-center justify-center p-6"><img id="lightboxImg" class="max-w-full max-h-[85vh]"><button class="absolute top-5 right-6 text-white text-4xl" onclick="document.getElementById('lightbox').classList.remove('open')">&times;</button></div>
+  <div class="fixed-notice fixed bottom-0 right-10 bg-blue-900 text-white font-bold text-sm px-4 py-3 z-50">Students’
+    Name list of Batch 2021-23 and Batch 2024</div><button id="topBtn"
+    class="fixed bottom-5 right-4 bg-black text-white w-10 h-10 rounded-full z-50"><i
+      class="fa fa-arrow-up"></i></button>
+  <div id="lightbox" class="lightbox fixed inset-0 bg-black/80 z-[99] items-center justify-center p-6"><img
+      id="lightboxImg" class="max-w-full max-h-[85vh]"><button class="absolute top-5 right-6 text-white text-4xl"
+      onclick="document.getElementById('lightbox').classList.remove('open')">&times;</button></div>
 
-<script>
-const menuBtn=document.getElementById('menuBtn'),mobile=document.getElementById('mobileMenu');
-mobile.innerHTML=`<a class="block py-3 border-b" href="#">Home</a><button class="mob w-full text-left py-3 border-b">About Us <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Institution Profile</a><button class="mob2 w-full text-left py-2">Management <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Rector</a><a class="block py-2">Principal</a><a class="block py-2">Parish Priest</a></div><a class="block py-2">Vision & Mission</a></div><button class="mob w-full text-left py-3 border-b">Admission <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Prospectus</a><a class="block py-2">Admission Procedure</a><a class="block py-2">How to Apply</a><a class="block py-2">Download Form</a></div><a class="block py-3 border-b" href="#gallery">Gallery</a><a class="block py-3 border-b" href="#contact">Contact Us</a>`;
-menuBtn.onclick=()=>mobile.classList.toggle('hidden');
-mobile.addEventListener('click',e=>{if(e.target.closest('.mob,.mob2')) e.target.closest('button').nextElementSibling.classList.toggle('open')});
-let s=0,slides=document.querySelectorAll('.hero-slide');setInterval(()=>{slides[s].classList.remove('active');s=(s+1)%slides.length;slides[s].classList.add('active')},4500);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const lightbox=document.getElementById('lightbox'),lightboxImg=document.getElementById('lightboxImg');document.querySelectorAll('.gallery-card img').forEach(img=>img.onclick=()=>{lightboxImg.src=img.src;lightbox.classList.add('open')});
-document.getElementById('topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-function parallax(){document.querySelectorAll('.parallax-bg').forEach(el=>{const rect=el.getBoundingClientRect();const speed=parseFloat(el.dataset.speed||.25);el.style.backgroundPosition=`center ${rect.top*speed}px`;});}
-window.addEventListener('scroll',parallax,{passive:true});window.addEventListener('load',()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));parallax();});
-</script>
+  <script>
+    const menuBtn = document.getElementById('menuBtn'), mobile = document.getElementById('mobileMenu');
+    mobile.innerHTML = `<a class="block py-3 border-b" href="#">Home</a><button class="mob w-full text-left py-3 border-b">About Us <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Institution Profile</a><button class="mob2 w-full text-left py-2">Management <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Rector</a><a class="block py-2">Principal</a><a class="block py-2">Parish Priest</a></div><a class="block py-2">Vision & Mission</a></div><button class="mob w-full text-left py-3 border-b">Admission <i class="fa fa-chevron-down"></i></button><div class="mobile-sub pl-4"><a class="block py-2">Prospectus</a><a class="block py-2">Admission Procedure</a><a class="block py-2">How to Apply</a><a class="block py-2">Download Form</a></div><a class="block py-3 border-b" href="#gallery">Gallery</a><a class="block py-3 border-b" href="#contact">Contact Us</a>`;
+    menuBtn.onclick = () => mobile.classList.toggle('hidden');
+    mobile.addEventListener('click', e => { if (e.target.closest('.mob,.mob2')) e.target.closest('button').nextElementSibling.classList.toggle('open') });
+    let s = 0, slides = document.querySelectorAll('.hero-slide'); setInterval(() => { slides[s].classList.remove('active'); s = (s + 1) % slides.length; slides[s].classList.add('active') }, 4500);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show') }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const lightbox = document.getElementById('lightbox'), lightboxImg = document.getElementById('lightboxImg'); document.querySelectorAll('.gallery-card img').forEach(img => img.onclick = () => { lightboxImg.src = img.src; lightbox.classList.add('open') });
+    document.getElementById('topBtn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+    function parallax() { document.querySelectorAll('.parallax-bg').forEach(el => { const rect = el.getBoundingClientRect(); const speed = parseFloat(el.dataset.speed || .25); el.style.backgroundPosition = `center ${rect.top * speed}px`; }); }
+    window.addEventListener('scroll', parallax, { passive: true }); window.addEventListener('load', () => { document.querySelectorAll('.reveal').forEach(el => el.classList.add('show')); parallax(); });
+  </script>
 </body>
+
 </html>
